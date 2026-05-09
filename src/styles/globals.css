@@ -1,0 +1,114 @@
+/* src/styles/globals.css */
+/* ─────────────────────────────────────────────────────────────────
+   OmniRace — Global Styles & Design Tokens
+   Cyberpunk-luxury aesthetic
+   Fonts: Orbitron (display) + Rajdhani (body)
+───────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+/* ── DESIGN TOKENS ───────────────────────────────────────────── */
+:root {
+  /* Brand */
+  --neon:       #00f5c4;
+  --neon-dim:   #00c49a;
+  --neon2:      #ff3e6c;
+  --neon3:      #f5c400;
+  --usdc-blue:  #2775ca;
+
+  /* Base chain color */
+  --base-color: #4d8dff;
+  --base-bg:    rgba(0, 82, 255, 0.12);
+
+  /* Arc chain color */
+  --arc-color:  #00f5c4;
+  --arc-bg:     rgba(0, 245, 196, 0.10);
+
+  /* Backgrounds */
+  --bg-primary:   #060810;
+  --bg-secondary: #0c1020;
+  --bg-tertiary:  #111827;
+  --bg-panel:     rgba(255, 255, 255, 0.04);
+
+  /* Borders */
+  --border:       rgba(0, 245, 196, 0.20);
+  --border-dim:   rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text:         #e8eaf0;
+  --text-muted:   rgba(232, 234, 240, 0.45);
+
+  /* Typography */
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Rajdhani', sans-serif;
+
+  /* Spacing */
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --radius-xl:    16px;
+
+  /* Game */
+  --target-fps:   60;
+}
+
+/* ── RESET ───────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 245, 196, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 196, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; }
+
+/* ── SCROLLBAR ───────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+
+/* ── SELECTION ───────────────────────────────────────────────── */
+::selection { background: rgba(0, 245, 196, 0.25); color: var(--text); }
+
+/* ── FOCUS ───────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* ── CANVAS ──────────────────────────────────────────────────── */
+canvas { display: block; }
+
+/* ── ANIMATIONS ──────────────────────────────────────────────── */
+@keyframes pulse      { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+@keyframes slideIn    { from{transform:translateX(120%);} to{transform:translateX(0);} }
+@keyframes fadeIn     { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+@keyframes spinSlow   { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+@keyframes scanline   { from{transform:translateY(-100%);} to{transform:translateY(100vh);} }

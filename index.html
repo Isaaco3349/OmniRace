@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ============================================================
+    OMNIRACE — Cross-Chain P2E Racing Game
+    Built on Base (Chain 8453) + Arc by Circle (Chain 1516)
+    USDC-native · Powered by Circle CCTP
+
+    BASE DOCS:    https://docs.base.org
+    ONCHAINKIT:   https://docs.base.org/builderkits/onchainkit
+    MINIKIT:      https://docs.base.org/builderkits/minikit/overview
+    ARC (CIRCLE): https://www.circle.com/en/arc
+    CCTP:         https://www.circle.com/en/cross-chain-transfer-protocol
+  ============================================================ -->
+
+  <!-- ============================================================
+    1. BASE CHAIN — NETWORK IDENTITY
+  ============================================================ -->
+  <meta name="network"                    content="base" />
+  <meta name="chain-id"                   content="8453" />
+  <meta name="chain-name"                 content="Base" />
+  <meta name="chain-rpc"                  content="https://mainnet.base.org" />
+  <meta name="chain-explorer"             content="https://basescan.org" />
+  <meta name="chain-currency-symbol"      content="ETH" />
+  <meta name="chain-currency-decimals"    content="18" />
+  <meta name="chain-type"                 content="L2" />
+  <meta name="chain-parent"               content="Ethereum" />
+
+  <!-- Base Sepolia Testnet -->
+  <meta name="testnet-chain-id"           content="84532" />
+  <meta name="testnet-chain-name"         content="Base Sepolia" />
+  <meta name="testnet-rpc"                content="https://sepolia.base.org" />
+  <meta name="testnet-explorer"           content="https://sepolia.basescan.org" />
+
+  <!-- ============================================================
+    2. ARC BY CIRCLE — SECOND CHAIN
+  ============================================================ -->
+  <meta name="arc-chain-id"              content="1516" />
+  <meta name="arc-chain-name"            content="Arc by Circle" />
+  <meta name="arc-rpc"                   content="https://rpc.arc.circle.com" />
+  <meta name="arc-explorer"              content="https://explorer.arc.circle.com" />
+  <meta name="arc-currency-symbol"       content="ETH" />
+
+  <!-- ============================================================
+    3. USDC CONTRACT ADDRESSES
+       USDC is the ONLY currency in OmniRace
+  ============================================================ -->
+  <meta name="usdc-base"                 content="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" />
+  <meta name="usdc-base-sepolia"         content="0x036CbD53842c5426634e7929541eC2318f3dCF7e" />
+  <meta name="usdc-arc"                  content="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" />
+  <meta name="cctp-version"             content="v2" />
+  <meta name="cctp-docs"                content="https://www.circle.com/en/cross-chain-transfer-protocol" />
+
+  <!-- ============================================================
+    4. OMNIRACE SMART CONTRACT ADDRESSES
+       Replace placeholders after mainnet deploy
+  ============================================================ -->
+  <meta name="contract-race-entry"       content="0x0000000000000000000000000000000000000000" />
+  <meta name="contract-prize-escrow"     content="0x0000000000000000000000000000000000000000" />
+  <meta name="contract-leaderboard"      content="0x0000000000000000000000000000000000000000" />
+  <meta name="contract-cosmetics"        content="0x0000000000000000000000000000000000000000" />
+  <meta name="contract-treasury"         content="0x0000000000000000000000000000000000000000" />
+
+  <!-- ============================================================
+    5. COINBASE CDP + ONCHAINKIT
+       Get your key: https://portal.cdp.coinbase.com
+       Docs: https://docs.base.org/builderkits/onchainkit
+  ============================================================ -->
+  <meta name="onchainkit-api-key"        content="YOUR_CDP_CLIENT_API_KEY" />
+  <meta name="onchainkit-project"        content="OmniRace" />
+  <meta name="onchainkit-chain"          content="base" />
+  <meta name="onchainkit-theme"          content="cyberpunk" />
+  <meta name="onchainkit-wallet"         content="modal" />
+  <meta name="onchainkit-version"        content="latest" />
+
+  <!-- ============================================================
+    6. FARCASTER MINIKIT — BASE APP + FARCASTER DISTRIBUTION
+       Docs: https://docs.base.org/builderkits/minikit/overview
+       Generate manifest: npx create-onchain --manifest
+  ============================================================ -->
+  <meta name="fc:frame" content='{
+    "version":"next",
+    "imageUrl":"https://omnirace.gg/og/frame.png",
+    "button":{
+      "title":"Race & Earn USDC",
+      "action":{
+        "type":"launch_frame",
+        "name":"OmniRace",
+        "url":"https://omnirace.gg",
+        "splashImageUrl":"https://omnirace.gg/icons/splash.png",
+        "splashBackgroundColor":"#050811"
+      }
+    }
+  }' />
+  <meta name="farcaster-manifest"        content="https://omnirace.gg/.well-known/farcaster.json" />
+
+  <!-- ============================================================
+    7. OPEN GRAPH — SOCIAL SHARING
+  ============================================================ -->
+  <meta property="og:type"              content="website" />
+  <meta property="og:site_name"         content="OmniRace" />
+  <meta property="og:title"             content="OmniRace — Race & Earn USDC on Base & Arc" />
+  <meta property="og:description"       content="The premier cross-chain P2E arcade racing game. Pay USDC entry, beat rivals, claim instant onchain payouts on Base and Arc by Circle." />
+  <meta property="og:image"             content="https://omnirace.gg/og/cover.png" />
+  <meta property="og:image:width"       content="1200" />
+  <meta property="og:image:height"      content="630" />
+  <meta property="og:image:alt"         content="OmniRace — Cross-chain P2E racing on Base and Arc" />
+  <meta property="og:url"               content="https://omnirace.gg" />
+  <meta property="og:locale"            content="en_US" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card"             content="summary_large_image" />
+  <meta name="twitter:site"             content="@omnirace_gg" />
+  <meta name="twitter:title"            content="OmniRace — Race & Earn USDC" />
+  <meta name="twitter:description"      content="Cross-chain P2E arcade racing on Base & Arc. USDC entry fees, instant onchain payouts." />
+  <meta name="twitter:image"            content="https://omnirace.gg/og/cover.png" />
+
+  <!-- ============================================================
+    8. PWA — PROGRESSIVE WEB APP
+       Makes OmniRace installable on iOS & Android from browser
+  ============================================================ -->
+  <link rel="manifest"                  href="/manifest.json" />
+  <meta name="theme-color"              content="#050811" />
+  <meta name="color-scheme"             content="dark" />
+  <meta name="mobile-web-app-capable"   content="yes" />
+  <meta name="apple-mobile-web-app-capable"           content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style"  content="black-translucent" />
+  <meta name="apple-mobile-web-app-title"             content="OmniRace" />
+  <link rel="apple-touch-icon"          href="/icons/apple-touch-icon.png" />
+
+  <!-- ============================================================
+    9. APP IDENTITY + SEO
+  ============================================================ -->
+  <title>OmniRace — Race & Earn USDC on Base & Arc</title>
+  <meta name="description"              content="The premier cross-chain P2E arcade racing game powered by USDC. Race on Base and Arc by Circle." />
+  <meta name="keywords"                 content="P2E, play to earn, racing, Base, Arc, USDC, crypto game, onchain, Farcaster, MiniKit, blockchain gaming" />
+  <meta name="application-name"         content="OmniRace" />
+  <meta name="author"                   content="OmniRace" />
+  <meta name="robots"                   content="index, follow" />
+  <link rel="canonical"                 href="https://omnirace.gg" />
+  <link rel="icon"                      href="/icons/favicon.ico" sizes="any" />
+  <link rel="icon"                      href="/icons/icon.svg" type="image/svg+xml" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+    10. CHAIN CONFIG — exposes all config to JS runtime
+        Access anywhere: window.OMNIRACE
+  ============================================================ -->
+  <script>
+    window.OMNIRACE = {
+      version: "1.0.0",
+      env: "development", // "development" | "testnet" | "mainnet"
+
+      app: {
+        name:    "OmniRace",
+        tagline: "Race & Earn USDC on Base & Arc",
+        url:     "https://omnirace.gg",
+      },
+
+      // ── Chains ──────────────────────────────────────────────
+      chains: {
+        base: {
+          id: 8453, name: "Base", network: "base",
+          rpcUrl:      "https://mainnet.base.org",
+          explorerUrl: "https://basescan.org",
+          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        },
+        baseSepolia: {
+          id: 84532, name: "Base Sepolia", network: "base-sepolia",
+          rpcUrl:      "https://sepolia.base.org",
+          explorerUrl: "https://sepolia.basescan.org",
+          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        },
+        arc: {
+          id: 1516, name: "Arc by Circle", network: "arc",
+          rpcUrl:      "https://rpc.arc.circle.com",
+          explorerUrl: "https://explorer.arc.circle.com",
+          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        },
+      },
+
+      // ── USDC (6 decimals always) ─────────────────────────────
+      usdc: {
+        base:        "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        baseSepolia: "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        arc:         "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        decimals:    6,
+      },
+
+      // ── Contracts (update after deploy) ─────────────────────
+      contracts: {
+        raceEntry:   "0x0000000000000000000000000000000000000000",
+        prizeEscrow: "0x0000000000000000000000000000000000000000",
+        leaderboard: "0x0000000000000000000000000000000000000000",
+        cosmetics:   "0x0000000000000000000000000000000000000000",
+        treasury:    "0x0000000000000000000000000000000000000000",
+      },
+
+      // ── OnchainKit / Coinbase CDP ────────────────────────────
+      onchainkit: {
+        apiKey: "YOUR_CDP_CLIENT_API_KEY",
+        theme:  "cyberpunk",
+        chain:  "base",
+      },
+
+      // ── Game economics ───────────────────────────────────────
+      fees: {
+        platformPct:     5,     // 5% to treasury on every prize pot
+        minEntry:        0.50,  // USDC
+        maxEntry:        5.00,  // USDC
+        tvlCap:          500,   // max USDC in escrow (pre-audit safety cap)
+        paymasterActive: false, // true when Coinbase Paymaster is live
+      },
+
+      // ── CCTP ────────────────────────────────────────────────
+      cctp: {
+        version: "v2",
+        docs:    "https://www.circle.com/en/cross-chain-transfer-protocol",
+        domains: { base: 6, arc: null }, // arc domain TBC
+      },
+    };
+
+    // Default to testnet during development
+    window.OMNIRACE.activeChain = window.OMNIRACE.chains.baseSepolia;
+
+    console.info(
+      "%c OmniRace v" + window.OMNIRACE.version + " ",
+      "background:#00f5c4;color:#050811;font-weight:bold;padding:2px 8px;border-radius:4px;"
+    );
+    console.info("Active chain:", window.OMNIRACE.activeChain.name, "· ID:", window.OMNIRACE.activeChain.id);
+    console.info("USDC (Base):", window.OMNIRACE.usdc.base);
+    console.info("USDC (Base Sepolia):", window.OMNIRACE.usdc.baseSepolia);
+  </script>
+
+  <link rel="stylesheet" href="/src/styles/reset.css" />
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+
+  <!-- Loading screen — visible while Phaser + assets boot -->
+  <div id="loading-screen" aria-live="polite" aria-label="Loading OmniRace">
+    <div class="loading-inner">
+      <div class="loading-logo">OMNI<span>RACE</span></div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-status" id="loading-status">Initialising engine...</div>
+      <div class="loading-chains">
+        <span class="chain-pip base">BASE · 8453</span>
+        <span class="loading-bridge">⟷ CCTP</span>
+        <span class="chain-pip arc">ARC · 1516</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phaser 3 mounts canvas here -->
+  <div id="game-container" role="main" aria-label="OmniRace game canvas"></div>
+
+  <!-- Wallet + HUD UI layer (sits above canvas) -->
+  <div id="ui-root" aria-live="polite"></div>
+
+  <!-- Toast notifications -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Phaser 3 — WebGL renderer, 60fps, hardware accelerated -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+
+  <!-- OmniRace entry point -->
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
